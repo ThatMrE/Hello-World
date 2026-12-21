@@ -79,7 +79,7 @@
         </nav>
         <nav class="foot__col" aria-label="Elsewhere">
           <h3>Elsewhere</h3>
-          <a href="#">Bandcamp</a><a href="#">Spotify</a><a href="#">Instagram</a><a href="#">YouTube</a>
+          <a href="music.html">Bandcamp</a><a href="music.html">Spotify</a><a href="band.html">Instagram</a><a href="band.html">YouTube</a>
         </nav>
         <div class="foot__col">
           <h3>Business</h3>
@@ -242,11 +242,25 @@
 
   /* ── Discography ────────────────────────────────────────── */
 
+  /* Sleeve shadow can stay the print colour. Small meta text needs a lighter ink on black. */
+  const ACCENT_INK = {
+    '#c8352b': '#ee6248',
+    '#1e7a5e': '#3cb88a',
+    '#2f6fd0': '#6aa7f5'
+  };
+
+  function paintAccent(el, accent) {
+    el.style.setProperty('--accent', accent);
+    const ink = ACCENT_INK[String(accent).toLowerCase()];
+    if (ink) el.style.setProperty('--accent-ink', ink);
+  }
+
   function releaseCard(rel, level) {
     const H = 'h' + (level || 3);
     const art = document.createElement('article');
     art.className = 'rel';
-    art.style.setProperty('--accent', rel.accent);
+    art.id = rel.id;
+    paintAccent(art, rel.accent);
     art.innerHTML = `
       <div class="rel__cover"><img src="${rel.cover}" alt="${esc(rel.title)} cover artwork" loading="lazy" width="600" height="600"></div>
       <div class="rel__info">
@@ -256,8 +270,8 @@
         <ul class="rel__formats">${rel.formats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <div class="rel__links">
           <a class="btn btn--primary btn--small" href="merch.html">Buy</a>
-          <a class="btn btn--ghost btn--small" href="#">Bandcamp</a>
-          <a class="btn btn--ghost btn--small" href="#">Stream</a>
+          <a class="btn btn--ghost btn--small" href="music.html#${rel.id}">Bandcamp</a>
+          <a class="btn btn--ghost btn--small" href="music.html#${rel.id}">Stream</a>
         </div>
         <details class="tracklist">
           <summary>Tracklist</summary>
@@ -285,7 +299,7 @@
 
     const latest = DISCOG[0];
     const feat = $('#latestRelease');
-    feat.style.setProperty('--accent', latest.accent);
+    paintAccent(feat, latest.accent);
     feat.innerHTML = `
       <div class="rel__cover"><img src="${latest.cover}" alt="${esc(latest.title)} cover artwork" width="600" height="600"></div>
       <div class="rel__info">

@@ -67,7 +67,9 @@ markup comes from it.
 
 Netlify publishes the site. It links to this repo and builds on every push to
 `master`, with a preview deploy per pull request, so the live site is never a
-hand-made snapshot. `netlify.toml` supplies the publish directory and headers.
+hand-made snapshot. `netlify.toml` supplies the publish directory, cache rules, and security
+headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`,
+`Permissions-Policy`).
 
 `tools/bundle.py` covers a different case: a host that wants plain files.
 
@@ -86,8 +88,12 @@ and fails if `dist/` drifted.
 - Responsive down to 390px. No horizontal scroll at any width tested.
 - One `<h1>` per page, no heading-level jumps, labelled form controls, a skip
   link, visible focus rings, and a `prefers-reduced-motion` block that stops the
-  ticker.
+  ticker, smooth scrolling, and hover motion.
 - Item heading levels adapt: under the page `<h1>` on a listing page, under each
   section's `<h2>` on the home page.
 - JS renders the navigation. Every page carries a `<noscript>` fallback nav.
 - The checkout button is a stub. This is a front end, not a shop.
+
+## License
+
+MIT. Copyright 2026 Elliot Roth. See [LICENSE](LICENSE).

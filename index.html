@@ -59,8 +59,25 @@
   </div>
 </section>
 
+<!-- ══ DOORS: the ticket stub, then the setlist taped to the stage ══ -->
+<div class="stub" aria-hidden="true">
+  <span class="stub__keep">Admit one</span>
+  <span class="stub__main"><span>Half Bad</span><span>Doors 7 · offbeat 8</span><span>One night only</span><span>No refunds</span></span>
+</div>
+<nav class="setlist" aria-label="Setlist">
+  <ol>
+    <li><a href="#shows">Next shows</a></li>
+    <li><a href="#record">New record</a></li>
+    <li><a href="#pit">The pit</a></li>
+    <li><a href="#shop">The shop</a></li>
+    <li><a href="band.html">The band</a></li>
+    <li><a href="list.html">Rude Mail</a></li>
+    <li class="setlist__cut"><span>Skank Etiquette LP</span> <span class="visually-hidden">(sold out)</span></li>
+  </ol>
+</nav>
+
 <!-- ══ NEXT SHOWS ══ -->
-<section class="section section--tour">
+<section class="section section--tour" id="shows">
   <div class="wrap">
     <header class="sechead sechead--row">
       <div>
@@ -70,11 +87,27 @@
       <a class="btn btn--primary" href="tour.html">All Dates</a>
     </header>
     <ol class="dates" id="nextDates"></ol>
+    <div id="tourSeq"></div>
   </div>
 </section>
 
+<!-- ══ THE STRUM: six strings between the dates and the record ══ -->
+<div class="strum" aria-hidden="true">
+  <div class="strum__strings">
+    <div class="strum__nut"></div>
+    <div class="strum__string" style="--n:0"></div>
+    <div class="strum__string" style="--n:1"></div>
+    <div class="strum__string" style="--n:2"></div>
+    <div class="strum__string" style="--n:3"></div>
+    <div class="strum__string" style="--n:4"></div>
+    <div class="strum__string" style="--n:5"></div>
+    <div class="strum__bridge"></div>
+  </div>
+  <p class="strum__note">go on.</p>
+</div>
+
 <!-- ══ NEW RECORD ══ -->
-<section class="section section--music">
+<section class="section section--music" id="record">
   <div class="wrap">
     <header class="sechead sechead--row">
       <div>
@@ -87,8 +120,21 @@
   </div>
 </section>
 
+<!-- ══ THE PIT: the record's tracks, drawn from data.js by show.js ══ -->
+<section class="section section--pit" id="pit" hidden>
+  <div class="wrap">
+    <header class="sechead">
+      <h2 class="sechead__title">The Pit</h2>
+      <p class="sechead__sub">Every track on <span class="pit__from">the new record</span>, down the front. Push through.</p>
+    </header>
+  </div>
+  <div class="pit">
+    <ul class="pit__floor"></ul>
+  </div>
+</section>
+
 <!-- ══ MERCH PICKS ══ -->
-<section class="section section--merch">
+<section class="section section--merch" id="shop">
   <div class="wrap">
     <header class="sechead sechead--row">
       <div>
@@ -101,10 +147,23 @@
   </div>
 </section>
 
+<!-- ══ LOAD-OUT ══ -->
+<section class="section section--loadout">
+  <div class="wrap loadout">
+    <svg class="loadout__chairs" aria-hidden="true" focusable="false" viewBox="0 0 240 92"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g><path d="M12 8h34l-4 32H16Z"/><path d="M17 40 8 88M42 40l10 48M11 70h38"/></g><g transform="translate(46 2) rotate(4 30 45)"><path d="M12 8h34l-4 32H16Z"/><path d="M17 40 8 88M42 40l10 48M11 70h38"/></g><g transform="translate(92 4) rotate(-3 30 45)"><path d="M12 8h34l-4 32H16Z"/><path d="M17 40 8 88M42 40l10 48M11 70h38"/></g><g transform="translate(138 1) rotate(6 30 45)"><path d="M12 8h34l-4 32H16Z"/><path d="M17 40 8 88M42 40l10 48M11 70h38"/></g><path d="M2 90h236"/></g></svg>
+    <div>
+      <h2 class="eyebrow">Load-out</h2>
+      <p class="loadout__line">That's the show. Next one's below. Drive safe.</p>
+      <p class="loadout__next" id="nextShow"><b>Next show:</b> <span class="loadout__when">see the tour page</span> · <a href="list.html">get on the list</a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot" id="siteFooter"></footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/show.js"></script>
 </body>
 </html>

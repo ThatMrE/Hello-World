@@ -150,6 +150,7 @@
     const li = document.createElement('li');
     li.className = 'datepin' + (past ? ' is-past' : '');
     li.dataset.region = gig.region;
+    li.dataset.date = gig.date;
     li.innerHTML = `
       <div class="datepin__when">
         <span class="d">${String(d).padStart(2, '0')}</span>

@@ -13,7 +13,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
-SCRIPTS = ("assets/js/data.js", "assets/js/main.js")
+SCRIPTS = ("assets/js/data.js", "assets/js/main.js", "assets/js/show.js")
 STYLE = "assets/css/style.css"
 
 

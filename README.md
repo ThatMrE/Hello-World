@@ -22,10 +22,42 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 The cart lives in `localStorage`, so it survives navigation between pages.
 
+## The show layer
+
+`assets/js/show.js` adds the devices of a gig on top of the pages. Each page is
+complete without it. These devices first ran on elliotroth.com and moved here,
+because a band site is the right home for them.
+
+| Device | Where | What it does |
+| --- | --- | --- |
+| Sound switch | every page | Off until you press it, remembered after. Nothing makes a sound before that. |
+| Hand stamp | every page | "Admit one", where you first click, once a visit. |
+| Sound check | every page | The ticker says "testing" before it says anything. |
+| Keyboard | every page | A letter or digit plays a note and throws a shape. In the mailing-list form, typing plays soft notes and throws nothing. |
+| Xylophone headline | home | Sweep across HALF BAD and each letter rings and hops. |
+| Amp stack | home | The three hero numbers arrive as amp heads. |
+| Ticket stub and setlist | home | Paper props under the hero. The setlist is a second navigation. |
+| Stage lights | home, tour | Two spots follow the date you point at. |
+| Tour drum machine | home, tour | One column per show, one row per leg of the tour. Press play to hear the routing. |
+| The strum | home | Six strings you drag across. Push too hard and it feeds back. |
+| The pit | home | The new record's tracks as stickers you push through. Click one and it crowd-surfs to the record. |
+| Load-out | home | Stacked chairs and the next show that has not happened yet. |
+
+The instruments play the site's own data. The drum machine reads `TOUR`, and the
+pit reads the first record in `DISCOG`, so a change in `data.js` changes the
+music.
+
+All sound comes from one `AudioContext`. It exists only after the visitor turns
+sound on. Master gain is 0.22 through a compressor. Notes come from one
+pentatonic scale, so two instruments never clash.
+
+Under `prefers-reduced-motion` notes still play, but nothing hops, flies or
+sweeps, and the pit is a still pile.
+
 ## How a page works
 
 Each page is a thin shell: a `<body data-page="…">`, a few empty containers, and
-two script tags. `main.js` renders everything shared — ticker, nav with its
+three script tags. `main.js` renders everything shared — ticker, nav with its
 current-page marker, footer, cart drawer. The chrome then has one source of
 truth instead of six copies that drift apart. Each section renders only when its
 container exists, so one JS file serves every page.
@@ -55,6 +87,7 @@ existing band's logo, mascot or sleeve.
 assets/css/style.css    all styling, tokens at the top of the file
 assets/js/data.js       tour dates, products, discography — edit copy here
 assets/js/main.js       shared chrome, rendering, filters, cart, form
+assets/js/show.js       the show layer: sound switch, synth, instruments, gig props
 assets/img/*.svg        logo, hero art, sleeve art, product mockups
 tools/bundle.py         folds each page into a standalone file under dist/
 netlify.toml            publish-from-root config for a git-linked deploy
